@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>农场场景生成器</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #f0f8ff; }
+        canvas { border: 2px solid #4CAF50; border-radius: 10px; }
+        .controls { margin: 20px 0; }
+        button {
+            background: #4CAF50; color: white; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer;
+            margin: 0 10px;
+        }
+        button:hover { background: #45a049; }
+        .info {
+            background: #e8f5e8; padding: 15px; border-radius: 5px;
+            margin: 20px 0; border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h2>🎨 农场场景图片生成器</h2>
+    <div class="info">
+        <strong>使用说明：</strong><br>
+        1. 点击"生成农场场景"按钮创建图片<br>
+        2. 点击"下载图片"保存为 farm-scene.jpg<br>
+        3. 将下载的图片复制到项目的 src/assets/ 文件夹中
+    </div>
+
+    <canvas id="farmCanvas" width="800" height="600"></canvas>
+
+    <div class="controls">
+        <button onclick="generateFarmScene()">🎨 生成农场场景</button>
+        <button onclick="downloadImage()">💾 下载图片</button>
+    </div>
+
+    <script>
+        function generateFarmScene() {
+            const canvas = document.getElementById('farmCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // 天空背景
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, '#87CEEB');
+            gradient.addColorStop(1, '#98FB98');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 800, 600);
+
+            // 草地
+            ctx.fillStyle = '#90EE90';
+            ctx.fillRect(0, 400, 800, 200);
+
+            // 太阳 (热区区域)
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(650, 100, 40, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 太阳光芒
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = 3;
+            for(let i = 0; i < 8; i++) {
+                const angle = (i * Math.PI) / 4;
+                ctx.beginPath();
+                ctx.moveTo(650 + Math.cos(angle) * 50, 100 + Math.sin(angle) * 50);
+                ctx.lineTo(650 + Math.cos(angle) * 70, 100 + Math.sin(angle) * 70);
+                ctx.stroke();
+            }
+
+            // 大树 (热区区域)
+            // 树干
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(220, 250, 40, 150);
+
+            // 树冠
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.arc(240, 220, 60, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 树冠细节
+            ctx.fillStyle = '#32CD32';
+            ctx.beginPath();
+            ctx.arc(220, 200, 30, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(260, 210, 25, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 奶牛 (热区区域)
+            // 身体
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(80, 320, 100, 60);
+
+            // 黑色斑点
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(100, 340, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(130, 350, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(150, 340, 7, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 牛头
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(70, 340, 25, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 牛腿
+            ctx.fillStyle = '#FFFFFF';
+            for(let i = 0; i < 4; i++) {
+                ctx.fillRect(85 + i * 20, 380, 12, 30);
+            }
+
+            // 牛尾巴
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(180, 350);
+            ctx.quadraticCurveTo(200, 340, 190, 370);
+            ctx.stroke();
+
+            // 小猪 (热区区域)
+            // 猪身体
+            ctx.fillStyle = '#FFB6C1';
+            ctx.beginPath();
+            ctx.ellipse(320, 450, 35, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 猪头
+            ctx.beginPath();
+            ctx.arc(290, 440, 20, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 猪鼻子
+            ctx.fillStyle = '#FF69B4';
+            ctx.beginPath();
+            ctx.ellipse(280, 445, 8, 5, 0, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 猪腿
+            ctx.fillStyle = '#FFB6C1';
+            for(let i = 0; i < 4; i++) {
+                ctx.fillRect(300 + i * 12, 470, 8, 15);
+            }
+
+            // 猪尾巴
+            ctx.strokeStyle = '#FF69B4';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(355, 450);
+            ctx.quadraticCurveTo(365, 440, 360, 460);
+            ctx.stroke();
+
+            // 绵羊 (热区区域)
+            // 羊身体（毛茸茸的效果）
+            ctx.fillStyle = '#F5F5DC';
+            for(let i = 0; i < 8; i++) {
+                for(let j = 0; j < 5; j++) {
+                    ctx.beginPath();
+                    ctx.arc(480 + i * 8, 320 + j * 8, 6, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+            }
+
+            // 羊头
+            ctx.fillStyle = '#F5F5DC';
+            ctx.beginPath();
+            ctx.arc(460, 320, 18, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // 羊角
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(450, 305);
+            ctx.lineTo(445, 295);
+            ctx.moveTo(470, 305);
+            ctx.lineTo(475, 295);
+            ctx.stroke();
+
+            // 羊腿
+            ctx.fillStyle = '#8B4513';
+            for(let i = 0; i < 4; i++) {
+                ctx.fillRect(470 + i * 12, 360, 6, 20);
+            }
+
+            // 云朵
+            function drawCloud(x, y) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(x, y, 20, 0, 2 * Math.PI);
+                ctx.arc(x + 25, y, 25, 0, 2 * Math.PI);
+                ctx.arc(x + 50, y, 20, 0, 2 * Math.PI);
+                ctx.arc(x + 15, y - 15, 18, 0, 2 * Math.PI);
+                ctx.arc(x + 35, y - 15, 22, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+
+            drawCloud(100, 80);
+            drawCloud(400, 60);
+
+            // 添加一些装饰性的花朵
+            function drawFlower(x, y) {
+                ctx.fillStyle = '#FF69B4';
+                for(let i = 0; i < 5; i++) {
+                    const angle = (i * 2 * Math.PI) / 5;
+                    ctx.beginPath();
+                    ctx.arc(x + Math.cos(angle) * 8, y + Math.sin(angle) * 8, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+
+            drawFlower(150, 480);
+            drawFlower(450, 490);
+            drawFlower(600, 470);
+
+            // 添加标题
+            ctx.fillStyle = '#333';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🌟 快乐农场 🌟', 400, 40);
+        }
+
+        function downloadImage() {
+            const canvas = document.getElementById('farmCanvas');
+            const link = document.createElement('a');
+            link.download = 'farm-scene.jpg';
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+
+        // 页面加载时自动生成场景
+        window.onload = function() {
+            generateFarmScene();
+        };
+    </script>
+</body>
+</html>
